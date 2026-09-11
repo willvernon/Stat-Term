@@ -1,29 +1,31 @@
 package main
 
-import "fmt"
+import (
+	"flag"
+	"fmt"
+	"time"
+)
 
-func main(){
-	seasons := []int{2021,2022,2023,2024,2025}
-	firstSeason := 2023
+func main() {
+	currentYear := time.Now().Year()
+	playerPtr := flag.String("name", "Player Name", "NFL Player Name")
+	seasonPtr := flag.Int("season", currentYear, "Season Year")
+	flag.Parse()
 
-	for _, season := range seasons {
-		if season >= firstSeason{
-			showPlayer("Josh Allen", 17, season)
-		}
-	}
+	showPlayer(*playerPtr, *seasonPtr)
 }
 
-func showPlayer(name string, number int, season int){
-	heading := playerHeading(name, season)
+func showPlayer(player string, season int) {
+	heading := playerHeading(player, season)
 
 	fmt.Println(heading)
-	fmt.Println("Name: ", name)
-	fmt.Println("Number: ", number)
+	fmt.Println("Name: ", player)
+	// fmt.Println("Number: ", player.number)
 	fmt.Println("Season: ", season)
 	fmt.Println("---")
 }
 
-func playerHeading(name string, season int) string{
+func playerHeading(name string, season int) string {
 	if season == 0 {
 		return fmt.Sprintf("%s | Career", name)
 	} else {
